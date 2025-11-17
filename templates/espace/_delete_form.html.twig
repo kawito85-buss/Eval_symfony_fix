@@ -1,0 +1,8 @@
+<form method="post" action="{{ path('app_espace_delete', {'id': espace.id}) }}" onsubmit="return confirm('Are you sure you want to delete this item?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ espace.id) }}">
+    <a href="{{ path('app_espace_delete', {'id': espace.id}) }}"
+        class="btn btn-danger btn-sm"
+        onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet espace ?');">
+        Supprimer
+    </a>
+</form>

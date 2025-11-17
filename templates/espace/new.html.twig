@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel Espace{% endblock %}
+
+{% block body %}
+    <h1>Créer un nouvel Espace</h1>
+
+    {{ include('espace/_form.html.twig') }}
+
+    <a href="{{ path('app_espace_index') }}" class="btn btn-secondary ms-2">Retour à la liste</a>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}NouvelEnclos{% endblock %}
+
+{% block body %}
+    <h1>Créer un nouvel Enclo</h1>
+
+    {{ include('enclos/_form.html.twig') }}
+
+    <a href="{{ path('app_animal_index') }}" class="btn btn-secondary ms-2">Retour à la liste</a>
+{% endblock %}

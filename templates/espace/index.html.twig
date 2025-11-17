@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Espaces{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Liste des Espaces</h1>
+
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Nom</th>
+                <th>Superficie</th>
+                <th>Date d'ouverture</th>
+                <th>Date de fermeture</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for espace in espaces %}
+            <tr>
+                <td>{{ espace.id }}</td>
+                <td>{{ espace.nom }}</td>
+                <td>{{ espace.superficie }}</td>
+                <td>{{ espace.dateOuverture ? espace.dateOuverture|date('Y-m-d') : '' }}</td>
+                <td>{{ espace.dateFermeture ? espace.dateFermeture|date('Y-m-d') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_espace_show', {'id': espace.id}) }}" class="btn btn-success btn-sm">
+                        Afficher
+                    </a>
+                    <a href="{{ path('app_espace_edit', {'id': espace.id}) }}" class="btn btn-primary btn-sm">
+                        Modifier
+                    </a>
+                    <a href="{{ path('app_espace_delete', {'id': espace.id}) }}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet espace ?');">
+                        Supprimer
+                    </a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6" class="text-center">Aucun espace trouvé</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_espace_new') }}" class="btn btn-success mt-3">
+        Créer un nouvel espace
+    </a>
+{% endblock %}

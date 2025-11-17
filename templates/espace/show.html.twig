@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace{% endblock %}
+
+{% block body %}
+    <h1>Espace</h1>
+
+    <table class="table table-bordered">
+        <tbody>
+            <tr><th>Id</th><td>{{ espace.id }}</td></tr>
+            <tr><th>Nom</th><td>{{ espace.nom }}</td></tr>
+            <tr><th>Superficie</th><td>{{ espace.superficie }}</td></tr>
+            <tr><th>DateOuverture</th><td>{{ espace.dateOuverture ? espace.dateOuverture|date('Y-m-d') : '' }}</td></tr>
+            <tr><th>DateFermeture</th><td>{{ espace.dateFermeture ? espace.dateFermeture|date('Y-m-d') : '' }}</td></tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_espace_index') }}" class="btn btn-secondary">Retour à la liste</a>
+    <a href="{{ path('app_espace_edit', {'id': espace.id}) }}" class="btn btn-primary">Modifier</a>
+    <form method="post" action="{{ path('app_espace_delete', {'id': espace.id}) }}" onsubmit="return confirm('Voulez-vous vraiment supprimer cet élément ?');">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ espace.id) }}">
+        <button class="{{ btn_class|default('btn btn-danger') }}">Supprimer</button>
+    </form>
+{% endblock %}

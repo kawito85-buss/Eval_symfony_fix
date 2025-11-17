@@ -1,0 +1,8 @@
+<form method="post" action="{{ path('app_enclos_delete', {'id': enclo.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet enclos ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ enclo.id) }}">
+    <a href="{{ path('app_enclos_delete', {'id': enclo.id}) }}"
+        class="btn btn-danger btn-sm"
+        onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet enclo ?');">
+        Supprimer
+    </a>
+</form>
